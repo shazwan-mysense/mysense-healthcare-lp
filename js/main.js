@@ -330,8 +330,8 @@
       { k: 'found', n: 'Visibility leak', fix: 'Strengthen multi-location SEO and Google Business Profiles, and start GEO so AI search names your specialists.', svc: 'SEO and GEO', url: SITE + '/seo-services-malaysia/' },
       { k: 'trust', n: 'Content leak', fix: 'Post consistently (13+ times a month) with doctor-led content, and add KOL campaigns for reach.', svc: 'Social media marketing', url: SITE + '/social-media-marketing-malaysia/' },
       { k: 'enq', n: 'Creative leak', fix: 'Run Google and Meta ads by specialty, with a landing page per service and full conversion tracking.', svc: 'Google Ads', url: SITE + '/search-engine-marketing/' },
-      { k: 'book', n: 'Lead leak', fix: 'Bring every enquiry into one CRM inbox, route it to the right branch and reply within the hour.', svc: 'SenseBeat CRM', url: 'https://mysense.com.my/what-is-a-crm-system-why-it-matters-mysense/' },
-      { k: 'ret', n: 'Conversion leak', fix: 'Add reminders, re-engagement campaigns and review requests after each visit.', svc: 'SenseBeat CRM', url: 'https://mysense.com.my/what-is-a-crm-system-why-it-matters-mysense/' },
+      { k: 'book', n: 'Lead leak', fix: 'Bring every enquiry into one CRM inbox, route it to the right branch and reply within the hour.', svc: 'SenseBeat CRM', url: 'https://sensebeat.com.my/' },
+      { k: 'ret', n: 'Conversion leak', fix: 'Add reminders, re-engagement campaigns and review requests after each visit.', svc: 'SenseBeat CRM', url: 'https://sensebeat.com.my/' },
       { k: 'rep', n: 'Strategy leak', fix: 'Track cost per lead and per appointment by branch and channel, in one monthly management report.', svc: 'Analytics and reporting', url: SITE + '/web-analytic-services/' }
     ];
     var last = null;
