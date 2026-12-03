@@ -854,7 +854,7 @@
 .elementor.elementor-63240.elementor-63240 .hcform .elementor-field-group.elementor-error .elementor-field{border-bottom-color:var(--pink)}
 .elementor.elementor-63240.elementor-63240 .hcform .elementor-error .elementor-message,.elementor.elementor-63240.elementor-63240 .hcform .elementor-message{font:400 14px/1.5 var(--f-body);color:var(--yellow);margin-top:6px}
 .elementor.elementor-63240.elementor-63240 .hcform .elementor-message.elementor-message-success{color:#fff;font:500 18px/1.4 var(--f-head);margin-top:24px}
-.elementor.elementor-63240.elementor-63240 .hcform .elementor-field-type-submit{grid-column:1/-1;margin-top:10px;display:flex;justify-content:flex-start}
+.elementor.elementor-63240.elementor-63240 .hcform .elementor-field-type-submit{grid-column:1/-1;margin-top:10px;display:flex;flex-direction:row;align-items:center;justify-content:flex-start}
 .elementor.elementor-63240.elementor-63240 .hcform .elementor-button{--bg:var(--yellow);--fg:var(--ink);--cbg:var(--ink);--cfg:var(--yellow);
   display:inline-flex;align-items:center;justify-content:space-between;gap:14px;height:56px;width:auto;flex:0 0 auto;padding:0 7px 0 26px;border-radius:999px;border:0;
   background:var(--bg);color:var(--fg);font:500 15px/1 var(--f-body);text-transform:none;letter-spacing:0;fill:currentColor;transition:background-color .3s var(--ease)}
