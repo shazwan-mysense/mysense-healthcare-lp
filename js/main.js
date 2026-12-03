@@ -40,28 +40,6 @@
   if (doc.fonts && doc.fonts.ready) doc.fonts.ready.then(function () { requestAnimationFrame(go); });
   setTimeout(go, 900);
 
-  /* ---------- header ---------- */
-  var hdr = $('.hdr'), burger = $('.hdr__burger'), menu = $('#menu'), lastY = window.scrollY;
-  function setMenu(open) {
-    burger.setAttribute('aria-expanded', open ? 'true' : 'false');
-    menu.hidden = !open;
-    burger.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
-  }
-  burger.addEventListener('click', function () { setMenu(menu.hidden); });
-  $$('a', menu).forEach(function (a) { a.addEventListener('click', function () { setMenu(false); }); });
-
-  // active section in the nav
-  var navLinks = $$('.hdr__nav a');
-  if ('IntersectionObserver' in window) {
-    var secIO = new IntersectionObserver(function (es) {
-      es.forEach(function (e) {
-        if (!e.isIntersecting) return;
-        navLinks.forEach(function (a) { a.classList.toggle('is-on', a.getAttribute('href') === '#' + e.target.id); });
-      });
-    }, { rootMargin: '-45% 0px -50% 0px' });
-    ['about', 'services', 'funnel', 'results', 'faq'].forEach(function (id) { var s = doc.getElementById(id); if (s) secIO.observe(s); });
-  }
-
   // smooth anchor scrolling
   $$('a[href^="#"]').forEach(function (a) {
     a.addEventListener('click', function (e) {
@@ -157,10 +135,6 @@
     // reads
     var fillReads = fills.map(function (f) { return f.el.getBoundingClientRect(); });
     var parReads = par.map(function (p) { return p.parentNode.getBoundingClientRect(); });
-    // header
-    hdr.classList.toggle('is-solid', y > 8);
-    if (menu.hidden) hdr.classList.toggle('is-hidden', y > lastY && y > 480);
-    lastY = y;
     // fills
     fills.forEach(function (f, i) {
       var r = fillReads[i];
@@ -381,11 +355,6 @@
   });
 
   /* ---------- footer wordmark letters ---------- */
-  var word = $('[data-word]');
-  if (word && !reduce) {
-    word.innerHTML = word.textContent.split('').map(function (c, i) { return '<span class="ch" style="--i:' + i + '">' + c + '</span>'; }).join('');
-  }
-
   /* ---------- proposal form ---------- */
   var form = $('#proposalForm');
   if (form) {
