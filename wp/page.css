@@ -490,7 +490,7 @@ html{overflow-x:clip}
 .elementor.elementor-63240.elementor-63240.elementor-63240 .advisor__flow{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;counter-reset:f}
 .elementor.elementor-63240.elementor-63240.elementor-63240 .advisor__flow .t-li{counter-increment:f;position:relative;background:#fff;border-radius:16px;padding:14px 12px 12px;font-size:13px;font-weight:500;line-height:1.35;color:var(--ink)}
 .elementor.elementor-63240.elementor-63240.elementor-63240 .advisor__flow .t-li::before{content:counter(f);display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--purple-100);color:var(--purple);font-size:12px;font-weight:600;margin-bottom:10px}
-.elementor.elementor-63240.elementor-63240.elementor-63240 .advisor__flow .t-li:last-child::before{background:var(--purple);color:#fff;content:"\2713"}
+.elementor.elementor-63240.elementor-63240.elementor-63240 .advisor__flow .t-li:last-child::before{background:var(--purple);color:#fff;content:"✓"}
 .elementor.elementor-63240.elementor-63240.elementor-63240 .table{position:relative}
 .elementor.elementor-63240.elementor-63240.elementor-63240 .table__head{display:grid;grid-template-columns:1.1fr 1.4fr 56px;gap:24px;padding:0 8px 14px;font-size:13px;color:var(--muted);border-bottom:1px solid var(--line)}
 .elementor.elementor-63240.elementor-63240.elementor-63240 .row{display:grid;grid-template-columns:1.1fr 1.4fr 56px;gap:24px;align-items:center;padding:26px 8px;border-bottom:1px solid var(--line);position:relative;transition:background-color .3s}
