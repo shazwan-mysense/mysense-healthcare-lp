@@ -181,6 +181,12 @@ html{overflow-x:clip}
 .elementor.elementor-63240.elementor-63240.elementor-63240 [data-reveal].in{opacity:1;transform:none}
 .elementor.elementor-63240.elementor-63240.elementor-63240 [data-reveal-group]>*{opacity:0;transform:translateY(24px);transition:opacity .8s var(--ease),transform .8s var(--ease);transition-delay:calc(var(--i,0) * 90ms)}
 .elementor.elementor-63240.elementor-63240.elementor-63240 [data-reveal-group].in>*{opacity:1;transform:none}
+@keyframes hc-hcShow{to{opacity:1;transform:none}}
+@keyframes hc-hcUnclip{to{clip-path:inset(0 0 0 0 round 0)}}
+@keyframes hc-hcUnclipR{to{clip-path:inset(0 0 0 0 round var(--r-xl))}}
+.elementor.elementor-63240.elementor-63240.elementor-63240:not(.is-loaded) [data-load],.elementor.elementor-63240.elementor-63240.elementor-63240:not(.is-loaded) .hero__panel,.elementor.elementor-63240.elementor-63240.elementor-63240:not(.is-loaded) .spot,.elementor.elementor-63240.elementor-63240.elementor-63240:not(.is-loaded) [data-reveal],.elementor.elementor-63240.elementor-63240.elementor-63240:not(.is-loaded) [data-reveal-group]>*,.elementor.elementor-63240.elementor-63240.elementor-63240:not(.is-loaded) .award__logo>img{animation:hc-hcShow .6s ease 2.5s both}
+.elementor.elementor-63240.elementor-63240.elementor-63240:not(.is-loaded) .hero__media[data-load]{animation:hc-hcShow .6s ease 2.5s both,hc-hcUnclipR .8s ease 2.5s both}
+.elementor.elementor-63240.elementor-63240.elementor-63240:not(.is-loaded) .case__img,.elementor.elementor-63240.elementor-63240.elementor-63240:not(.is-loaded) .award__img{animation:hc-hcUnclip .8s ease 2.5s both}
 .elementor.elementor-63240.elementor-63240.elementor-63240 .about__grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
 .elementor.elementor-63240.elementor-63240.elementor-63240 .orbit{--size:min(540px,100%);position:relative;width:var(--size);aspect-ratio:1;margin-inline:auto;container-type:inline-size}
 .elementor.elementor-63240.elementor-63240.elementor-63240 .orbit__ring{position:absolute;inset:11%;border-radius:50%;border:1.5px dashed #C9C4E0;animation:hc-spin 80s linear infinite reverse}

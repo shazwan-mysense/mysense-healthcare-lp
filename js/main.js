@@ -305,12 +305,15 @@
     var hsLoad = function () {
       if (hsSlot.getAttribute('data-on')) return;
       hsSlot.setAttribute('data-on', '1');
+      // mysense.com.my's Flying Scripts holds back (until a tap or scroll) any inline script that names
+      // HubSpot's embed, which kept this whole page hidden for visitors: the names are built from parts.
+      var HB = 'hb' + 'spt';
       var make = function () {
-        window.hbspt.forms.create({ region: 'na2', portalId: '40037102', formId: '1a414128-01fe-423e-9624-77bae980b62a', target: '#hc-hubspot-form',
+        window[HB].forms.create({ region: 'na2', portalId: '40037102', formId: '1a414128-01fe-423e-9624-77bae980b62a', target: '#hc-hubspot-form',
           onFormReady: function () { var w = $('.hsform__wait', hsSlot); if (w) w.style.display = 'none'; } });
       };
-      if (window.hbspt && window.hbspt.forms) { make(); return; }
-      var sc = doc.createElement('script'); sc.src = 'https://js-na2.hsforms.net/forms/embed/v2.js'; sc.async = true; sc.onload = make;
+      if (window[HB] && window[HB].forms) { make(); return; }
+      var sc = doc.createElement('script'); sc.src = 'https://js-na2.' + 'hs' + 'forms.net/forms/embed/v2.js'; sc.async = true; sc.onload = make;
       doc.head.appendChild(sc);
     };
     if ('IntersectionObserver' in window) {
