@@ -7,7 +7,6 @@
  "assets/logos/logo-suzana.png": "Klinik Suzana",
  "assets/logos/logo-sjmc.png": "Subang Jaya Medical Centre",
  "assets/logos/logo-sena.webp": "SENA Healthcare Services",
- "assets/logos/logo-asec.png": "ASEC",
  "assets/logos/logo-drchong.webp": "Dr Chong Clinic",
  "assets/logos/logo-skinrenew.webp": "Skin Renew",
  "assets/logos/logo-euyansang.png": "Eu Yan Sang",
@@ -27,5 +26,6 @@
  "assets/img/sector-tourism.webp": "Traveller with a suitcase on an airport walkway",
  "assets/img/sector-pharma.webp": "Pharmacist standing in front of medicine shelves",
  "assets/img/sector-clinic.webp": "Receptionist helping a patient at a clinic front desk",
- "assets/img/sector-wellness.webp": "Nurses checking a young patient's blood pressure"
+ "assets/img/sector-wellness.webp": "Nurses checking a young patient's blood pressure",
+ "assets/logos/logo-drclear.png": "Dr Clear Aligners"
 }
