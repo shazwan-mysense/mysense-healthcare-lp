@@ -797,6 +797,11 @@ html{overflow-x:clip}
   .elementor.elementor-63240.elementor-63240.elementor-63240 .hero__actions .btn--ghost .elementor-button{justify-content:center}
 }
 
+body.page-id-63240{background:#F6F5F2}
+body.page-id-63240 #masthead,body.page-id-63240 .main-header-bar{background:#F6F5F2;border-bottom:0;box-shadow:none}
+.elementor.elementor-63240.elementor-63240.elementor-63240 .hero{padding-top:56px}
+@media (max-width:760px){.elementor.elementor-63240.elementor-63240.elementor-63240 .hero{padding-top:28px}}
+
 body.page-id-63240 .elementor-location-footer #general-form{display:none!important}
 body.page-id-63240 .elementor-location-footer>.elementor-element-45359056{margin-top:0!important}
 
