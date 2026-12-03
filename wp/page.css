@@ -153,7 +153,7 @@
 .elementor.elementor-63240.elementor-63240 .proof__stats{display:grid;grid-template-columns:repeat(5,1fr);gap:20px}
 .elementor.elementor-63240.elementor-63240 .proof__stats .t-li{display:flex;gap:12px;align-items:flex-start}
 .elementor.elementor-63240.elementor-63240 .proof__stats strong{display:block;font:600 16px/1.3 var(--f-head);color:var(--ink);letter-spacing:-.01em}
-.elementor.elementor-63240.elementor-63240 .proof__stats .t-li>.t-div span{display:block;font-size:13px;line-height:1.45;color:var(--muted);margin-top:3px}
+.elementor.elementor-63240.elementor-63240 .proof__stats .t-li>.t-div>:where(.elementor-heading-title,p)>span{display:block;font-size:13px;line-height:1.45;color:var(--muted);margin-top:3px}
 .elementor.elementor-63240.elementor-63240 .chip-ic{width:40px;height:40px;border-radius:12px;background:var(--purple-50);color:var(--purple);display:grid;place-items:center;flex:none}
 .elementor.elementor-63240.elementor-63240 .chip-ic .ic{width:19px;height:19px}
 .elementor.elementor-63240.elementor-63240 .proof__award{width:64px;height:44px;display:grid;place-items:center;flex:none}
