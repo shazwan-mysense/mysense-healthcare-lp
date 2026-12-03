@@ -797,6 +797,9 @@ html{overflow-x:clip}
   .elementor.elementor-63240.elementor-63240.elementor-63240 .hero__actions .btn--ghost .elementor-button{justify-content:center}
 }
 
+body.page-id-63240 .elementor-location-footer #general-form{display:none!important}
+body.page-id-63240 .elementor-location-footer>.elementor-element-45359056{margin-top:0!important}
+
 body.elementor-editor-active .elementor.elementor-63240.elementor-63240.elementor-63240 [data-reveal],body.elementor-editor-active .elementor.elementor-63240.elementor-63240.elementor-63240 [data-reveal-group]>*,body.elementor-editor-active .elementor.elementor-63240.elementor-63240.elementor-63240 [data-load],
 body.elementor-editor-active .elementor.elementor-63240.elementor-63240.elementor-63240 .hero__panel,body.elementor-editor-active .elementor.elementor-63240.elementor-63240.elementor-63240 .spot{opacity:1!important;transform:none!important;clip-path:none!important}
 body.elementor-editor-active .elementor.elementor-63240.elementor-63240.elementor-63240 .award__img,body.elementor-editor-active .elementor.elementor-63240.elementor-63240.elementor-63240 .case__img{clip-path:none!important}
