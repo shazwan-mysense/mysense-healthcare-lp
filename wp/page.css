@@ -334,7 +334,7 @@ html{overflow-x:clip}
 .elementor.elementor-63240.elementor-63240.elementor-63240 .kopi__vids{grid-area:vids;display:grid;grid-template-columns:repeat(3,236px);gap:14px}
 .elementor.elementor-63240.elementor-63240.elementor-63240 .kvid{margin:0;min-width:0}
 .elementor.elementor-63240.elementor-63240.elementor-63240 .kvid__frame{position:relative;overflow:hidden;border-radius:18px;background:var(--navy-d);padding-top:calc(177.78% - 4px);transform:translateZ(0)}
-.elementor.elementor-63240.elementor-63240.elementor-63240 .kvid__frame iframe{position:absolute;left:-21.111%;top:-56px;width:142.222%;height:calc(100% + 420px);border:0}
+.elementor.elementor-63240.elementor-63240.elementor-63240 .kvid__frame iframe{position:absolute;left:-21.111%;top:-56px;width:142.222%;max-width:none;height:calc(100% + 420px);border:0}
 .elementor.elementor-63240.elementor-63240.elementor-63240 .kvid .t-figcaption{margin-top:12px;font:500 15px/1.35 var(--f-head);color:#fff;letter-spacing:-.01em}
 .elementor.elementor-63240.elementor-63240.elementor-63240 .kvid .t-figcaption small{display:block;font:500 12px/1 var(--f-body);color:var(--yellow);margin-bottom:6px;letter-spacing:0}
 .elementor.elementor-63240.elementor-63240.elementor-63240 .kopi__dots{display:none}
