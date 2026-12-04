@@ -5,7 +5,6 @@
   var $ = function (s, c) { return (c || doc).querySelector(s); };
   var $$ = function (s, c) { return Array.prototype.slice.call((c || doc).querySelectorAll(s)); };
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
   var clamp = function (v, a, b) { return Math.min(b, Math.max(a, v)); };
 
   /* ---------- hero: split the headline into words, then play the load sequence ---------- */
@@ -156,7 +155,27 @@
     capRun();
   }
 
-  /* ---------- sliders: services and the four steps ---------- */
+  /* ---------- Kopi reels: swipe row with dots on a phone ---------- */
+  $$('.kopi__vids').forEach(function (row) {
+    var vids = $$('.kvid', row); if (vids.length < 2) return;
+    var box = doc.createElement('div'); box.className = 'kopi__dots';
+    vids.forEach(function (v, i) {
+      var b = doc.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', 'Show video ' + (i + 1));
+      b.addEventListener('click', function () { row.scrollTo({ left: v.offsetLeft - vids[0].offsetLeft, behavior: 'smooth' }); });
+      box.appendChild(b);
+    });
+    row.parentNode.insertBefore(box, row.nextSibling);
+    var dots = $$('button', box);
+    function on() {
+      var a = 0, best = 1e9;
+      vids.forEach(function (v, i) { var d = Math.abs(v.offsetLeft - vids[0].offsetLeft - row.scrollLeft); if (d < best) { best = d; a = i; } });
+      dots.forEach(function (d, i) { d.classList.toggle('on', i === a); });
+    }
+    row.addEventListener('scroll', function () { requestAnimationFrame(on); }, { passive: true });
+    on();
+  });
+
+  /* ---------- slider: the four steps ---------- */
   $$('[data-slider]').forEach(function (sl) {
     var sec = sl.closest('section') || sl;
     var tr = $('.slider__track', sl), cards = $$('.svc, .step', tr), bar = $('.slider__bar i', sl), dotsBox = $('.slider__dots', sl);
@@ -214,72 +233,6 @@
     update();
   });
 
-  /* ---------- funnel accordion + its little product UIs ---------- */
-  function typeText(el) {
-    if (!el || el._typing) return;
-    var text = el.getAttribute('data-type'); el._typing = true; el.textContent = '';
-    if (reduce) { el.textContent = text; el._typing = false; return; }
-    var k = 0;
-    (function t() { el.textContent = text.slice(0, ++k); if (k < text.length) setTimeout(t, 38 + Math.random() * 40); else el._typing = false; })();
-  }
-  function playUI(item) {
-    typeText($('.ui__type', item));
-    $$('[data-tick]', item).forEach(function (t) { countUp(t); });
-  }
-  $$('[data-acc]').forEach(function (acc) {
-    var items = $$('.acc__item', acc);
-    items.forEach(function (it) {
-      $('.acc__head', it).addEventListener('click', function () {
-        var open = it.classList.contains('is-open');
-        items.forEach(function (o) { o.classList.remove('is-open'); $('.acc__head', o).setAttribute('aria-expanded', 'false'); });
-        if (!open) {
-          it.classList.add('is-open'); $('.acc__head', it).setAttribute('aria-expanded', 'true'); playUI(it);
-          setTimeout(function () {
-            var r = it.getBoundingClientRect();
-            if (r.top < 80 || r.top > window.innerHeight * 0.7) window.scrollTo({ top: window.scrollY + r.top - 110, behavior: reduce ? 'auto' : 'smooth' });
-          }, 380);
-        }
-      });
-    });
-    if ('IntersectionObserver' in window) {
-      var aio = new IntersectionObserver(function (es) {
-        es.forEach(function (e) { if (e.isIntersecting) { var o = $('.acc__item.is-open', acc); if (o) playUI(o); aio.disconnect(); } });
-      }, { threshold: 0.25 });
-      aio.observe(acc);
-    } else { var o = $('.acc__item.is-open', acc); if (o) playUI(o); }
-  });
-
-  /* ---------- sectors: image follows the cursor ---------- */
-  var table = $('[data-table]');
-  if (table && finePointer && !reduce) {
-    var fl = $('.table__float', table), flImg = $('img', fl), rows = $$('.row', table);
-    var tx = 0, ty = 0, cx = 0, cy = 0, vx = 0, raf = 0, active = false;
-    function loop() {
-      var nx = cx + (tx - cx) * 0.14, ny = cy + (ty - cy) * 0.14;
-      vx = nx - cx; cx = nx; cy = ny;
-      fl.style.setProperty('--fx', cx.toFixed(1) + 'px');
-      fl.style.setProperty('--fy', cy.toFixed(1) + 'px');
-      fl.style.setProperty('--fr', (clamp(vx * 0.35, -9, 9) - 4).toFixed(2) + 'deg');
-      if (active || Math.abs(tx - cx) > 0.5) raf = requestAnimationFrame(loop); else raf = 0;
-    }
-    table.addEventListener('pointermove', function (e) {
-      var r = table.getBoundingClientRect();
-      tx = e.clientX - r.left - fl.offsetWidth * 0.5;
-      ty = e.clientY - r.top - fl.offsetHeight * 0.62;
-      if (!raf) raf = requestAnimationFrame(loop);
-    });
-    rows.forEach(function (row) {
-      row.addEventListener('pointerenter', function () {
-        var src = row.getAttribute('data-img');
-        if (flImg.getAttribute('src') !== src) flImg.setAttribute('src', src);
-        if (!active) { cx = tx; cy = ty; }
-        active = true; fl.classList.add('on');
-        if (!raf) raf = requestAnimationFrame(loop);
-      });
-    });
-    table.addEventListener('pointerleave', function () { active = false; fl.classList.remove('on'); });
-  }
-
   /* ---------- FAQ ---------- */
   $$('.ftab').forEach(function (tab) {
     tab.addEventListener('click', function () {
@@ -322,95 +275,5 @@
       }, { rootMargin: '900px 0px' });
       hio.observe(hsSlot);
     } else hsLoad();
-  }
-
-  /* ---------- brand health screening (logic carried over from the marketing draft) ---------- */
-  var quiz = $('#quiz');
-  if (quiz) {
-    var q = function (id) { return doc.getElementById(id); };
-    var SITE = 'https://mysense.com.my/digital-marketing-agency-petaling-jaya-services';
-    var STAGES = [
-      { k: 'found', n: 'Visibility leak', fix: 'Strengthen multi-location SEO and Google Business Profiles, and start GEO so AI search names your specialists.', svc: 'SEO and GEO', url: SITE + '/seo-services-malaysia/' },
-      { k: 'trust', n: 'Content leak', fix: 'Post consistently (13+ times a month) with doctor-led content, and add KOL campaigns for reach.', svc: 'Social media marketing', url: SITE + '/social-media-marketing-malaysia/' },
-      { k: 'enq', n: 'Creative leak', fix: 'Run Google and Meta ads by specialty, with a landing page per service and full conversion tracking.', svc: 'Google Ads', url: SITE + '/search-engine-marketing/' },
-      { k: 'book', n: 'Lead leak', fix: 'Bring every enquiry into one CRM inbox, route it to the right branch and reply within the hour.', svc: 'SenseBeat CRM', url: 'https://sensebeat.com.my/' },
-      { k: 'ret', n: 'Conversion leak', fix: 'Add reminders, re-engagement campaigns and review requests after each visit.', svc: 'SenseBeat CRM', url: 'https://sensebeat.com.my/' },
-      { k: 'rep', n: 'Strategy leak', fix: 'Track cost per lead and per appointment by branch and channel, in one monthly management report.', svc: 'Analytics and reporting', url: SITE + '/web-analytic-services/' }
-    ];
-    var last = null;
-    var openQuiz = function (e) { if (e) e.preventDefault(); if (quiz.showModal) quiz.showModal(); else quiz.setAttribute('open', ''); };
-    $$('.js-screen').forEach(function (b) { b.addEventListener('click', openQuiz); });
-    $('.quiz__x', quiz).addEventListener('click', function () { quiz.close(); });
-    quiz.addEventListener('click', function (e) { if (e.target === quiz) quiz.close(); });
-    var val = function (id) { var v = q(id).value; return v === '' ? null : +v; };
-    var txt = function (id) { return q(id).selectedOptions[0].text; };
-    function compute() {
-      var req = ['qType', 'qBranch', 'qYears', 'qPosts', 'qLeads', 'qResp', 'qCpl'];
-      for (var i = 0; i < req.length; i++) if (val(req[i]) === null) return null;
-      var d = {}; $$('[data-svc]', quiz).forEach(function (el) { d[el.getAttribute('data-svc')] = +el.value; });
-      var posts = val('qPosts'), years = val('qYears'), resp = val('qResp'), cpl = val('qCpl');
-      var c = function (x) { return Math.max(0, Math.min(100, Math.round(x))); };
-      var sc = {
-        found: c(d.seo * 14 + d.geo * 8 + years * 4),
-        trust: c(posts * 18 + d.smm * 7 + d.kol * 5),
-        enq: c(d.gads * 12 + d.meta * 8 + d.web * 5),
-        book: c([50, 35, 15, 0][resp] + d.crm * 12.5),
-        ret: c(d.crm * 15 + d.meta * 5 + (posts >= 2 ? 20 : 0)),
-        rep: c([60, 30, 0][cpl] + d.crm * 5 + ((d.gads > 0 || d.meta > 0) ? 20 : 0))
-      };
-      var overall = Math.round(STAGES.reduce(function (a, s) { return a + sc[s.k]; }, 0) / STAGES.length);
-      var lm = [25, 125, 350, 600][val('qLeads')], bm = [1, 3, 12, 25][val('qBranch')];
-      return { sc: sc, overall: overall, perBranch: Math.round(lm / bm), answers: {
-        type: txt('qType'), branch: txt('qBranch'), years: txt('qYears'), posts: txt('qPosts'), leads: txt('qLeads'), resp: txt('qResp'), cpl: txt('qCpl'),
-        svc: $$('[data-svc]', quiz).map(function (el) { return [el.parentNode.querySelector('span').textContent, el.selectedOptions[0].text]; }) } };
-    }
-    var status = function (v) { return v >= 70 ? ['Healthy', 'st-good', '#12b76a'] : v >= 40 ? ['Needs attention', 'st-mid', '#f5a300'] : ['At risk', 'st-bad', '#e5395f']; };
-    var priorities = function (r) { return STAGES.slice().sort(function (a, b) { return r.sc[a.k] - r.sc[b.k]; }).filter(function (s) { return r.sc[s.k] < 70; }).slice(0, 3); };
-    var verdict = function (o) { return o >= 70 ? 'Strong foundation, ready to scale' : o >= 40 ? 'Solid base with clear gaps to fix' : 'Significant gaps across your funnel'; };
-    q('qRun').addEventListener('click', function () {
-      var r = compute();
-      if (!r) { q('qErr').textContent = 'Please answer every question in sections 1 and 2.'; return; }
-      q('qErr').textContent = ''; last = r;
-      q('qVerdict').textContent = verdict(r.overall);
-      q('qInsight').textContent = 'About ' + r.perBranch + ' enquiries per facility per month, based on your answers.';
-      q('qBars').innerHTML = STAGES.map(function (s) {
-        var v = r.sc[s.k], st = status(v);
-        return '<div class="sbar"><b>' + s.n + '</b><div class="sbar__track"><div class="sbar__fill" data-w="' + v + '" style="background:' + st[2] + '"></div></div><span class="sbar__st ' + st[1] + '">' + st[0] + ' · ' + v + '</span></div>';
-      }).join('');
-      var pr = priorities(r);
-      q('qPri').innerHTML = pr.length ? pr.map(function (s) { return '<li><b>' + s.n + ':</b> ' + s.fix + ' <a href="' + s.url + '" target="_blank" rel="noopener">' + s.svc + ' &rarr;</a></li>'; }).join('') : '<li>Every stage is healthy. The next step is scaling: more branches, specialties and channels.</li>';
-      q('qQuiz').hidden = true; q('qResult').hidden = false; $('.quiz__body', quiz).scrollTop = 0;
-      var dial = q('qDial'); dial.style.setProperty('--c', status(r.overall)[2]);
-      countUp(q('qOverall'), r.overall);
-      var t0 = null;
-      (function anim(t) { if (!t0) t0 = t; var p = reduce ? 1 : clamp((t - t0) / 1400, 0, 1); dial.style.setProperty('--v', (r.overall * (1 - Math.pow(1 - p, 3))).toFixed(1)); if (p < 1) requestAnimationFrame(anim); })(performance.now());
-      setTimeout(function () { $$('.sbar__fill', quiz).forEach(function (f) { f.style.width = f.getAttribute('data-w') + '%'; }); }, 120);
-    });
-    q('qRedo').addEventListener('click', function () { q('qResult').hidden = true; q('qQuiz').hidden = false; $('.quiz__body', quiz).scrollTop = 0; });
-    q('qDl').addEventListener('click', function () {
-      var n = q('qName').value.trim(), e = q('qEmail').value.trim(), o = q('qOrg').value.trim();
-      if (!n || !o || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e)) { q('qGateErr').textContent = 'Please enter your name, a valid work email and your organisation.'; return; }
-      q('qGateErr').textContent = '';
-      /* TODO before publishing: send {n,e,o,last} to SenseBeat CRM / HubSpot here, with UTM and GCLID fields */
-      var r = last, esc = function (t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
-      var date = new Date().toLocaleDateString('en-MY', { day: 'numeric', month: 'long', year: 'numeric' });
-      var rows = STAGES.map(function (s) { var v = r.sc[s.k], st = status(v); return '<tr><td><b>' + s.n + '</b></td><td>' + v + '/100</td><td style="color:' + st[2] + ';font-weight:700">' + st[0] + '</td><td>' + (v < 70 ? s.fix : 'Keep current approach and scale.') + '</td></tr>'; }).join('');
-      var pri = priorities(r).map(function (s) { return '<li><b>' + s.n + '</b>: ' + s.fix + ' (Recommended service: ' + s.svc + ')</li>'; }).join('') || '<li>Every stage is healthy. Focus on scaling.</li>';
-      var svc = r.answers.svc.map(function (x) { return '<tr><td>' + x[0] + '</td><td>' + x[1] + '</td></tr>'; }).join('');
-      // page-level tags are split in two: Breeze (mysense.com.my's speed plugin) drops its scripts in front of the
-      // first closing body tag it finds in the page, and a whole one inside this string broke the page for visitors.
-      var html = '<!doc' + 'type html><ht' + 'ml><he' + 'ad><meta charset="utf-8"><title>Brand Health Screening Report, ' + esc(o) + '</title><style>body{font-family:Poppins,Arial,sans-serif;color:#0F1F45;margin:40px;font-size:12pt}h1{font-family:Montserrat,Arial,sans-serif;color:#6C00D7;margin:0}h2{font-family:Montserrat,Arial,sans-serif;font-size:15pt;margin:28px 0 10px}.score{display:inline-block;margin:18px 0;padding:16px 24px;border-radius:14px;background:#6C00D7;color:#fff;font-size:28pt;font-weight:700}table{border-collapse:collapse;width:100%}td,th{border:1px solid #E2E0DA;padding:8px;text-align:left;vertical-align:top;font-size:11pt}th{background:#F6F5F2}.muted{color:#7C859A;font-size:10pt}</style></he' + 'ad><bo' + 'dy>' +
-        '<p class="muted">MYSense · Healthcare marketing</p><h1>Brand Health Screening Report</h1><p>' + esc(o) + ' · Prepared for ' + esc(n) + ' · ' + date + '</p>' +
-        '<div class="score">' + r.overall + ' / 100</div><p><b>' + verdict(r.overall) + '.</b> About ' + r.perBranch + ' enquiries per facility per month, based on your answers.</p>' +
-        '<h2>Your six funnel leaks</h2><table><tr><th>Leak</th><th>Score</th><th>Status</th><th>Recommendation</th></tr>' + rows + '</table>' +
-        '<h2>Top priorities</h2><ol>' + pri + '</ol>' +
-        '<h2>Your answers</h2><table><tr><td>Organisation type</td><td>' + esc(r.answers.type) + '</td></tr><tr><td>Facilities or branches</td><td>' + r.answers.branch + '</td></tr><tr><td>Years in the market</td><td>' + r.answers.years + '</td></tr><tr><td>Social posts per month</td><td>' + r.answers.posts + '</td></tr><tr><td>Average enquiries per month</td><td>' + r.answers.leads + '</td></tr><tr><td>Response time</td><td>' + r.answers.resp + '</td></tr><tr><td>Cost per lead tracked by branch</td><td>' + r.answers.cpl + '</td></tr></table>' +
-        '<h2>Marketing services in practice</h2><table><tr><th>Service</th><th>How long</th></tr>' + svc + '</table>' +
-        '<h2>Next step</h2><p>Book a full brand screening with MYSense Intel for a branch-by-branch audit of search, AI visibility, social, reviews, ads and enquiry handling. Contact contact@mysense.com.my or WhatsApp +60 19-354 1688.</p>' +
-        '<p class="muted">This self-assessment is indicative and based only on your answers. MYSense Sdn Bhd · Jaya One, Petaling Jaya.</p></bo' + 'dy></ht' + 'ml>';
-      var w = window.open('', '_blank');
-      if (!w) { q('qGateErr').textContent = 'Please allow pop-ups to download your report.'; return; }
-      w.document.open(); w.document.write(html); w.document.close(); w.focus(); setTimeout(function () { w.print(); }, 400);
-    });
   }
 })();
