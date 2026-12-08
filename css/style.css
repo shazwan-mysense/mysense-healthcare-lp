@@ -99,8 +99,8 @@ ul,ol,dl,dd{margin:0;padding:0;list-style:none}
 .hero__arrow .ic{width:.42em;height:.42em;color:var(--yellow);stroke-width:2.2}
 .hero__mark{position:relative;white-space:nowrap}
 .hero__line{position:absolute;left:0;right:0;bottom:-.12em;width:100%;height:.22em;overflow:visible}
-.hero__line path{fill:none;stroke:var(--yellow);stroke-width:5;stroke-linecap:round;stroke-dasharray:340;stroke-dashoffset:340}
-.is-loaded .hero__line path{transition:stroke-dashoffset 1.1s var(--ease) 1s;stroke-dashoffset:0}
+.hero__line path{fill:none;stroke:var(--yellow);stroke-width:5;stroke-linecap:round;stroke-dasharray:340;animation:heroDraw 1.1s var(--ease) 1s backwards}
+@keyframes heroDraw{from{stroke-dashoffset:340}}
 .hero__lead{font-size:17px;line-height:1.65;color:rgba(255,255,255,.82);max-width:520px}
 .hero__actions{display:flex;flex-wrap:wrap;gap:10px}
 .hero__proof{display:flex;align-items:center;gap:12px;font-size:14px;color:rgba(255,255,255,.8)}
@@ -123,31 +123,32 @@ ul,ol,dl,dd{margin:0;padding:0;list-style:none}
 .hero__caption{max-width:min(300px,60%)}
 .hero__caption p{padding:16px 6px 4px 14px;font-size:14px;line-height:1.5;color:var(--ink)}
 
-.spot{position:absolute;left:var(--x);top:var(--y);z-index:3;display:inline-flex;align-items:center;gap:8px;padding:8px 14px 8px 9px;border-radius:999px;background:#fff;color:var(--ink);font-size:13px;font-weight:500;box-shadow:0 10px 30px rgba(15,31,69,.14);white-space:nowrap;opacity:0;transform:translateY(10px) scale(.92);transition:opacity .5s var(--ease),transform .5s var(--ease),background-color .25s,color .25s}
+.spot{position:absolute;left:var(--x);top:var(--y);z-index:3;display:inline-flex;align-items:center;gap:8px;padding:8px 14px 8px 9px;border-radius:999px;background:#fff;color:var(--ink);font-size:13px;font-weight:500;box-shadow:0 10px 30px rgba(15,31,69,.14);white-space:nowrap;transition:background-color .25s,color .25s;animation:heroSpot .5s var(--ease) 1.1s backwards}
+@keyframes heroSpot{from{opacity:0;transform:translateY(10px) scale(.92)}}
 .spot>i{width:12px;height:12px;border-radius:50%;background:var(--purple);position:relative;flex:none}
 .spot>i::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:1.5px solid var(--purple);animation:ping 2.2s var(--ease) infinite}
 @keyframes ping{0%{transform:scale(.5);opacity:1}80%,100%{transform:scale(1.5);opacity:0}}
 .spot em{position:absolute;left:0;top:calc(100% + 8px);font-style:normal;font-size:12px;background:var(--ink);color:#fff;padding:7px 11px;border-radius:10px;opacity:0;transform:translateY(-4px);transition:.3s var(--ease);pointer-events:none}
 .spot:hover{background:var(--yellow)}
 .spot:hover em,.spot:focus-visible em{opacity:1;transform:none}
-.is-loaded .spot{opacity:1;transform:none}
-.is-loaded .spot:nth-of-type(1){transition-delay:1.1s}
-.is-loaded .spot:nth-of-type(2){transition-delay:1.25s}
-.is-loaded .spot:nth-of-type(3){transition-delay:1.4s}
-.is-loaded .spot:nth-of-type(4){transition-delay:1.55s}
-.is-loaded .spot:hover{transition-delay:0s}
+.spot:nth-of-type(2){animation-delay:1.25s}
+.spot:nth-of-type(3){animation-delay:1.4s}
+.spot:nth-of-type(4){animation-delay:1.55s}
 
-/* hero load sequence */
-[data-load]{opacity:0;transform:translateY(22px)}
-.is-loaded [data-load]{opacity:1;transform:none;transition:opacity .9s var(--ease),transform .9s var(--ease)}
-.is-loaded [data-load="2"]{transition-delay:.15s}
-.is-loaded [data-load="3"]{transition-delay:.55s}
-.is-loaded [data-load="4"]{transition-delay:.7s}
-.is-loaded [data-load="5"]{transition-delay:.85s}
-.hero__media[data-load]{transform:scale(.97);clip-path:inset(4% 4% 4% 4% round var(--r-xl))}
-.is-loaded .hero__media[data-load]{clip-path:inset(0 0 0 0 round var(--r-xl));transition:opacity .9s var(--ease),transform 1.2s var(--ease),clip-path 1.2s var(--ease)}
-.hero__panel{transform:translateY(16px);opacity:0}
-.is-loaded .hero__panel{transform:none;opacity:1;transition:transform 1s var(--ease),opacity .8s var(--ease)}
+/* hero load sequence: plain CSS animations, so they start with the first paint and the hero text
+   (the page's largest paint) never waits for the script. The panel and the photo slide/unclip without
+   fading: Chrome counts content under a fade only once the fade ends, which held LCP back. */
+@keyframes heroFade{from{opacity:0}}
+@keyframes heroUp{from{transform:translateY(22px)}}
+@keyframes heroPanelUp{from{transform:translateY(16px)}}
+@keyframes heroMedia{from{transform:scale(.97);clip-path:inset(4% 4% 4% 4% round var(--r-xl))}}
+@keyframes heroWord{from{transform:translateY(110%)}}
+[data-load]{animation:heroFade .9s var(--ease) backwards,heroUp .9s var(--ease) backwards}
+[data-load="2"]{animation-delay:.15s}
+[data-load="4"]{animation-delay:.7s}
+[data-load="5"]{animation-delay:.85s}
+.hero__media[data-load]{animation:heroMedia 1.2s var(--ease) .15s backwards}
+.hero__panel{animation:heroPanelUp 1s var(--ease) backwards}
 .split-line{display:block;overflow:hidden;padding-bottom:.1em;margin-bottom:-.1em}
 .split-line>span{display:inline-block;transform:translateY(105%);transition:transform 1s var(--ease)}
 .is-loaded .split-line>span{transform:none}
@@ -183,8 +184,14 @@ ul,ol,dl,dd{margin:0;padding:0;list-style:none}
 
 /* reveal */
 .wd{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.12em;margin-bottom:-.12em}
-.wd>span{display:inline-block;transform:translateY(110%);transition:transform 1s var(--ease)}
-.is-loaded .wd>span{transform:none}
+.wd>span{display:inline-block;animation:heroWord 1s var(--ease) .25s backwards}
+.hero__title>.wd:nth-child(2)>span{animation-delay:.305s}
+.hero__title>.wd:nth-child(3)>span{animation-delay:.36s}
+.hero__title>.wd:nth-child(4)>span{animation-delay:.415s}
+.hero__title>.wd:nth-child(5)>span{animation-delay:.47s}
+.hero__title>.wd:nth-child(6)>span{animation-delay:.525s}
+.hero__mark>.wd:nth-child(1)>span{animation-delay:.58s}
+.hero__mark>.wd:nth-child(2)>span{animation-delay:.635s}
 [data-reveal]{opacity:0;transform:translateY(28px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
 [data-reveal].in{opacity:1;transform:none}
 [data-reveal-group]>*{opacity:0;transform:translateY(24px);transition:opacity .8s var(--ease),transform .8s var(--ease);transition-delay:calc(var(--i,0) * 90ms)}
@@ -193,9 +200,7 @@ ul,ol,dl,dd{margin:0;padding:0;list-style:none}
    (blocked or held back by a speed plugin), show everything it would have revealed */
 @keyframes hcShow{to{opacity:1;transform:none}}
 @keyframes hcUnclip{to{clip-path:inset(0 0 0 0 round 0)}}
-@keyframes hcUnclipR{to{clip-path:inset(0 0 0 0 round var(--r-xl))}}
-html:not(.is-loaded) [data-load],html:not(.is-loaded) .hero__panel,html:not(.is-loaded) .spot,html:not(.is-loaded) [data-reveal],html:not(.is-loaded) [data-reveal-group]>*,html:not(.is-loaded) .award__logo,html:not(.is-loaded) .fun__layer{animation:hcShow .6s ease 2.5s both}
-html:not(.is-loaded) .hero__media[data-load]{animation:hcShow .6s ease 2.5s both,hcUnclipR .8s ease 2.5s both}
+html:not(.is-loaded) [data-reveal],html:not(.is-loaded) [data-reveal-group]>*,html:not(.is-loaded) .award__logo,html:not(.is-loaded) .fun__layer{animation:hcShow .6s ease 2.5s both}
 html:not(.is-loaded) .award__img{animation:hcUnclip .8s ease 2.5s both}
 
 /* ABOUT / orbit */
@@ -652,6 +657,7 @@ html:not(.is-loaded) .award__img{animation:hcUnclip .8s ease 2.5s both}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important;transition-delay:0s!important}
   [data-reveal],[data-reveal-group]>*,[data-load],.hero__panel,.spot,.split-line>span{opacity:1!important;transform:none!important}
+  [data-load],.hero__panel,.spot,.wd>span,.hero__line path{animation:none!important}
   .hero__media[data-load],.award__img{clip-path:none!important}
   .award__img img,.award__logo,.wd>span,.fun__layer{opacity:1!important;transform:none!important}
   .marquee__row{animation:none}

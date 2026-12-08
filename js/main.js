@@ -7,33 +7,8 @@
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var clamp = function (v, a, b) { return Math.min(b, Math.max(a, v)); };
 
-  /* ---------- hero: split the headline into words, then play the load sequence ---------- */
-  function splitWords(el) {
-    var words = [];
-    (function walk(node) {
-      Array.prototype.slice.call(node.childNodes).forEach(function (n) {
-        if (n.nodeType === 3) {
-          var parts = n.textContent.split(/(\s+)/);
-          var frag = doc.createDocumentFragment();
-          parts.forEach(function (p) {
-            if (!p) return;
-            if (/^\s+$/.test(p)) { frag.appendChild(doc.createTextNode(' ')); return; }
-            var o = doc.createElement('span'); o.className = 'wd';
-            var i = doc.createElement('span'); i.textContent = p;
-            o.appendChild(i); frag.appendChild(o); words.push(i);
-          });
-          node.replaceChild(frag, n);
-        } else if (n.nodeType === 1 && n.classList.contains('hero__arrow')) {
-          var o = doc.createElement('span'); o.className = 'wd';
-          var i = doc.createElement('span');
-          n.parentNode.replaceChild(o, n); i.appendChild(n); o.appendChild(i); words.push(i);
-        } else if (n.nodeType === 1 && n.tagName !== 'svg') { walk(n); }
-      });
-    })(el);
-    words.forEach(function (w, k) { w.style.transitionDelay = (0.25 + k * 0.055) + 's'; });
-  }
-  var h1 = $('[data-split]');
-  if (h1 && !reduce) splitWords(h1);
+  /* ---------- hero: the headline words and the load sequence are plain CSS (they start with the
+     first paint, so the hero text never waits for this script); is-loaded only drives the fallback ---------- */
   var loaded = false;
   function go() { if (loaded) return; loaded = true; root.classList.add('is-loaded'); }
   if (doc.fonts && doc.fonts.ready) doc.fonts.ready.then(function () { requestAnimationFrame(go); });
